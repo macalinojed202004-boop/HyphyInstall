@@ -1,0 +1,59 @@
+HYPHY - FOR TERMINAL OF MAC             (Lines with "" included are to be pasted together in the terminal. don't include the double quotations in copying the code)                                                                                                                                                                                                          
+
+#1. Download Anaconda - https://www.anaconda.com/docs/getting-started/anaconda/install#macos-linux-installation → anaconda.com/download 
+
+#2. Open terminal window 
+
+# 3. Add the conda-forge channel (for dependencies) 
+"conda config --add channels conda-forge "
+
+# 4. Add the bioconda channel (for HyPhy itself) 
+"conda config --add channels bioconda" 
+
+# 5. Set channel priority to 'strict' (this is crucial) 
+"conda config --set channel_priority strict" 
+
+# 6. Install HyPhy 
+"conda install hyphy"
+
+# 7. Update y/n
+y
+
+#8. Verify id downloaded na
+"hyphy --help"
+
+
+
+Step 2: How HyPhy Works (The Basics)
+HyPhy is a command-line tool. You don't open it like a normal app (like Word or Anaconda Navigator).
+Instead, you call it from your terminal and tell it three main things:
+
+1. The HyPhy program: You just type "hyphy".
+
+2. The analysis script you want to run: HyPhy comes with a library of scripts (e.g., FEL.bf, MEME.bf). These are the "instructions" for the analysis.
+
+3. Your data files: This is almost always a sequence alignment file (like FASTA) and a phylogenetic tree file (like Newick).
+
+
+Step 3: A Concrete Example (How to run an analysis)
+Let's imagine you want to run FEL (Fixed Effects Likelihood), a common analysis to find sites in your genes that are under positive or negative selection.
+
+You would need:
+Your alignment file (e.g., my_gene.fasta)
+Your tree file (e.g., my_tree.nwk)
+
+1. Here's how you'd run it:
+First, use the cd command in your terminal to move into the folder that contains your two data files.
+Bash
+
+# Example:
+"cd /Users/joanna/Documents/My_Research_Project/"
+
+
+Once you are in that folder, you run the hyphy command, telling it to use the FEL.bf script and pointing it to your files:
+Bash
+
+"hyphy FEL.bf --alignment my_gene.fasta --tree my_tree.nwk"
+
+
+HyPhy will then run the analysis. It might ask you some setup questions (like the genetic code) and will save the results in a new JSON file (e.g., my_gene.fasta.FEL.json).
